@@ -1,0 +1,45 @@
+{
+  "name": "aed-dirham-symbol",
+  "version": "1.0.0",
+  "description": "UAE Dirham currency symbol package for web applications - provides SVG, CSS, and JavaScript implementations",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "dirham.svg",
+    "dirham.css",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "echo \"No build step required\"",
+    "prepublishOnly": "echo \"Ready to publish\""
+  },
+  "keywords": [
+    "dirham",
+    "currency",
+    "symbol",
+    "uae",
+    "emirates",
+    "aed",
+    "svg",
+    "css",
+    "javascript",
+    "web",
+    "frontend"
+  ],
+  "author": "nafseerck",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nafseerck/aed-dirham-symbol.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nafseerck/aed-dirham-symbol/issues"
+  },
+  "homepage": "https://github.com/nafseerck/aed-dirham-symbol#readme",
+  "engines": {
+    "node": ">=12.0.0"
+  }
+}
