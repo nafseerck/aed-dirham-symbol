@@ -5,7 +5,7 @@ A comprehensive npm package providing the UAE Dirham (AED) currency symbol for w
 ## Installation
 
 ```bash
-npm install dirham-symbol
+npm install aed-dirham-symbol
 ```
 
 ## Usage

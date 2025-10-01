@@ -1,6 +1,6 @@
 {
   "name": "aed-dirham-symbol",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "UAE Dirham currency symbol package for web applications - provides SVG, CSS, and JavaScript implementations with Next.js support",
   "main": "index.js",
   "types": "index.d.ts",
