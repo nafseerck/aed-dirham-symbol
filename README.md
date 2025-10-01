@@ -91,11 +91,124 @@ export default {
 </script>
 ```
 
-### 5. Angular Implementation
+### 5. Next.js Implementation
+
+#### App Router (Next.js 13+)
+
+```tsx
+// app/components/PriceDisplay.tsx
+'use client';
+import { getDirhamSymbol } from 'aed-dirham-symbol';
+import 'aed-dirham-symbol/dirham.css';
+
+export default function PriceDisplay({ amount }: { amount: number }) {
+  return (
+    <div className="price-display">
+      Cost <span 
+        className="dirham-symbol" 
+        dangerouslySetInnerHTML={{ __html: getDirhamSymbol() }}
+      /> {amount.toLocaleString()}
+    </div>
+  );
+}
+
+// Usage in app/page.tsx
+import PriceDisplay from './components/PriceDisplay';
+
+export default function Home() {
+  return (
+    <main>
+      <PriceDisplay amount={12345} />
+    </main>
+  );
+}
+```
+
+#### Pages Router (Next.js 12 and below)
+
+```tsx
+// pages/index.tsx
+import { getDirhamSymbol } from 'aed-dirham-symbol';
+import 'aed-dirham-symbol/dirham.css';
+
+export default function Home() {
+  return (
+    <div>
+      <h1>Price List</h1>
+      <p>Cost <span dangerouslySetInnerHTML={{ __html: getDirhamSymbol() }} /> 12,345</p>
+    </div>
+  );
+}
+```
+
+#### CSS Import in Next.js
+
+```tsx
+// pages/_app.tsx or app/layout.tsx
+import 'aed-dirham-symbol/dirham.css';
+
+// Then use the CSS class anywhere
+<span>Cost <span className="dirham-symbol"></span> 12,345</span>
+```
+
+#### Custom Hook for Next.js
+
+```tsx
+// hooks/useDirhamSymbol.ts
+import { useEffect, useState } from 'react';
+import { getDirhamSymbol } from 'aed-dirham-symbol';
+
+export const useDirhamSymbol = () => {
+  const [symbol, setSymbol] = useState('');
+
+  useEffect(() => {
+    setSymbol(getDirhamSymbol());
+  }, []);
+
+  return symbol;
+};
+
+// Usage
+export default function PriceComponent({ amount }: { amount: number }) {
+  const dirhamSymbol = useDirhamSymbol();
+  
+  return (
+    <span>
+      Cost <span dangerouslySetInnerHTML={{ __html: dirhamSymbol }} /> {amount}
+    </span>
+  );
+}
+```
+
+#### Server-Side Rendering (SSR) Safe
+
+```tsx
+// components/DirhamPrice.tsx
+import dynamic from 'next/dynamic';
+
+const DirhamSymbol = dynamic(
+  () => import('aed-dirham-symbol').then(mod => {
+    return function DirhamSymbolComponent() {
+      return <span dangerouslySetInnerHTML={{ __html: mod.getDirhamSymbol() }} />;
+    };
+  }),
+  { ssr: false }
+);
+
+export default function DirhamPrice({ amount }: { amount: number }) {
+  return (
+    <div>
+      Cost <DirhamSymbol /> {amount}
+    </div>
+  );
+}
+```
+
+### 6. Angular Implementation
 
 ```typescript
 import { Component } from '@angular/core';
-import { getDirhamSymbol } from 'dirham-symbol';
+import { getDirhamSymbol } from 'aed-dirham-symbol';
 
 @Component({
   selector: 'app-price',
